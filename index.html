@@ -1,0 +1,222 @@
+<html>
+
+<head>
+<title>Food Wastage Reduction Application</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin: 30px;
+}
+
+h1{
+    color: purple;
+}
+
+button{
+    padding: 8px;
+}
+
+table{
+    margin-top: 10px;
+}
+input, select{
+    padding: 8px;
+    margin: 5px;
+    width: 250px;
+}
+
+button{
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td{
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+h1{
+    color: purple;
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 30px;
+
+}
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+button{
+    background-color: purple;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+h2{
+    color: purple;
+}
+
+table th{
+    background-color: purple;
+    color: white;
+}
+</style>
+
+<script>
+function addDonation() {
+
+    let foodName = document.getElementById("foodName").value;
+    let quantity = document.getElementById("quantity").value;
+    let location = document.getElementById("location").value;
+    let expiryTime = document.getElementById("expiryTime").value;
+    let Contact = document.getElementById("Contact").value;
+    let table = document.getElementById("donationTable");
+
+    let row = table.insertRow(-1);
+
+    let cell1 = row.insertCell(0);
+    let cell2 = row.insertCell(1);
+    let cell3 = row.insertCell(2);
+    let cell4 = row.insertCell(3);
+    let cell5 = row.insertCell(4);
+    let cell6 = row.insertCell(5);
+    let cell7 = row.insertCell(6);
+
+
+    cell1.innerHTML = foodName;
+    cell2.innerHTML = quantity;
+    cell3.innerHTML = location;
+    cell4.innerHTML = expiryTime;
+    cell5.innerHTML = Contact;
+    cell6.innerHTML = "available";
+    
+cell7.innerHTML =
+'<button onclick="requestFood(this)">Request Food</button>';
+   
+    document.getElementById("foodName").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("expiryTime").value = "";
+}
+function requestFood(button) {
+    let row = button.parentNode.parentNode;
+
+    row.cells[5].innerHTML = "Requested";
+
+    alert("Food Requested Successfully");
+}
+function donorLogin() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user == "donor" && pass == "1234") {
+        alert("Donor Login Successful");
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>Food Wastage Reduction Application</h1>
+
+<h2>Donor Login</h2>
+
+<input type="text" id="username" placeholder="Username"><br><br>
+
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="donorLogin()">Login</button>
+
+<hr>
+
+<h2>Add Food Donation</h2>
+
+Food Name:
+<input type="text" id="foodName"><br><br>
+
+Quantity:
+<input type="text" id="quantity"><br><br>
+
+Food Type:
+<select>
+<option>Veg</option>
+<option>Non-Veg</option>
+<option>Snacks</option>
+<option>Beverages</option>
+</select>
+<br><br>
+
+Location:
+<input type="text" id="location"><br><br>
+
+Contact Number:
+<input type="tel" id="Contact"><br><br>
+
+Expiry Time:
+<input type="time" id="expiryTime"><br><br>
+
+<button onclick="addDonation()">Submit Food</button>
+
+<h3>Available Donations</h3>
+
+<table border="1" id="donationTable">
+<tr>
+<th>Food Name</th>
+<th>Quantity</th>
+<th>Location</th>
+<th>Expiry Time</th>
+<th>Contact</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+    <td>Rice</td>
+    <td>10 Plates</td>
+    <td>Coimbatore</td>
+    <td>08:00 PM</td>
+    <td>8056338145</td>
+    <td>Available</td>
+    <td><button onclick="requestFood(this)">Request Food</button></td>
+</tr>
+
+</table>
+<hr>
+
+<h2>NGO Login</h2>
+
+<input type="text" id="ngousername" placeholder="NGO Username"><br><br>
+
+<input type="password" id="ngopassword" placeholder="ngoPassword"><br><br>
+<button onclick="ngoLogin()">NGO Login</button>
+<script>
+function ngoLogin() {
+    let username = document.getElementById("ngousername").value;
+    let password = document.getElementById("ngopassword").value;
+
+    if (username === "ngo" && password === "1234") {
+        alert("NGO Login Successful");
+    } else {
+        alert("Wrong Username or Password");
+    }
+}
+</script>
+</body>
+
+</html>
